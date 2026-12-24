@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Alaa ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500&family=Great+Vibes&display=swap');
+:root{--wine:#390812;--burg:#510D1B;--red:#842333;--gold:#D1A06A;--paper:#F2E9D8;--ink:#32151A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 20% 10%,#782333,transparent 35%),radial-gradient(ellipse at 90% 80%,#681a28,transparent 35%),var(--wine);color:var(--ink);font-family:'DM Sans',sans-serif}
+button{font:inherit;cursor:pointer}
+nav{position:sticky;top:0;z-index:10;background:#300710ee;border-bottom:1px solid #d1a06a55;padding:14px 8px;display:flex;justify-content:center;gap:clamp(8px,2.5vw,25px);flex-wrap:wrap}
+nav a{color:var(--paper);text-decoration:none;font:italic 17px 'Cormorant Garamond'}
+nav a:hover{color:var(--gold)}
+.page{max-width:1000px;margin:auto;padding:20px}
+.hero{min-height:560px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:35px 20px;color:var(--paper)}
+.hero h1{font:clamp(65px,10vw,110px)/.9 'Great Vibes';color:#f0d7b8;margin:20px 0;text-shadow:0 5px 20px #160208}
+.hero p{font:italic 21px/1.6 'Cormorant Garamond';max-width:360px}
+.eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.btn{border:1px solid var(--gold);background:var(--gold);color:var(--wine);border-radius:50px;padding:13px 24px;margin:8px 4px;transition:.2s}
+.btn:hover{transform:translateY(-3px);background:#f1d2a7}
+.section{margin:45px 0;padding:42px 30px;background:var(--paper);position:relative;border-radius:8px 55px 8px 55px;box-shadow:0 18px 45px #18020866}
+.section:before{content:"";position:absolute;inset:9px;border:1px solid #a77b5555;border-radius:5px 48px 5px 48px;pointer-events:none}
+.section>*{position:relative}
+.center{text-align:center}
+.section h2{font:600 clamp(36px,7vw,55px)/1 'Cormorant Garamond';color:var(--burg);margin:12px 0}
+.note{font:italic 19px/1.7 'Cormorant Garamond'}
+/* Birthday cake */
+.cake{width:220px;height:190px;position:relative;margin:25px auto}
+.base{position:absolute;bottom:10px;left:10px;width:200px;height:85px;background:linear-gradient(#d5a16b,#a65c4a);border-radius:12px 12px 35px 35px;box-shadow:inset 0 -10px #78303a}
+.top{position:absolute;bottom:75px;left:10px;width:200px;height:48px;border-radius:50%;background:#f0d6ad;border:5px solid #c68a60}
+.top:after{content:"";position:absolute;left:0;right:0;top:17px;height:20px;border-radius:50%;background:#a83b43}
+.candle{position:absolute;bottom:115px;width:9px;height:45px;background:repeating-linear-gradient(45deg,#f5d8a7 0 6px,#a73c46 6px 11px);border-radius:3px;z-index:3}
+.candle:nth-child(1){left:62px}.candle:nth-child(2){left:105px}.candle:nth-child(3){left:148px}
+.flame{position:absolute;top:-19px;left:1px;width:8px;height:16px;background:#ffbd4d;border-radius:80% 20% 60% 40%;transform:rotate(45deg);box-shadow:0 0 15px #ff9c28}
+.candle.out .flame{display:none}
+/* Three-dimensional bouquet */
+.bouquet-frame{max-width:550px;margin:20px auto 0}
+.bouquet-frame svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 15px 15px #26030b44)}
+.letter{max-width:650px;margin:25px auto;padding:32px;background:#fff8e9;border:1px solid #c6a77e;box-shadow:0 8px 20px #3a172022;font:18px/1.9 'Cormorant Garamond';white-space:pre-line}
+.signature{font:38px 'Great Vibes';color:var(--red);text-align:right}
+.envelope{margin:25px auto;width:min(330px,90%);height:180px;background:#a33a42;position:relative;cursor:pointer;border-radius:5px;display:grid;place-items:center;color:#f5dfbd;font:28px 'Cormorant Garamond';box-shadow:0 10px 22px #3b0a1c55}
+.envelope:before{content:"";position:absolute;inset:0;background:#7b1d2b;clip-path:polygon(0 0,50% 58%,100% 0)}
+.envelope span{position:relative;z-index:2}
+.memories{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}
+.memory{min-height:130px;border:1px solid #b78a64;border-radius:45% 12px 45% 12px;background:#ead8bc;display:grid;place-items:center;text-align:center;padding:20px;font:21px 'Cormorant Garamond';cursor:pointer}
+.memory .back{display:none;color:var(--burg)}
+.memory.revealed .front{display:none}.memory.revealed .back{display:block}
+.quiz-options{display:grid;gap:10px;margin-top:20px}
+.quiz-options button{padding:13px;border:1px solid #b98b65;background:#f6ead7;color:var(--ink);border-radius:30px}
+#quizFeedback{min-height:28px;color:var(--red)}
+.treasure{background:linear-gradient(145deg,#4c0c19,#7b1e2b);color:var(--paper);padding:30px 22px;border-radius:60px 12px 60px 12px;text-align:center;margin-top:25px}
+.treasure h3{font:40px 'Cormorant Garamond';color:#f1d9b5}
+.gift{font-size:80px;cursor:pointer;display:inline-block;transition:.3s}
+.gift:hover{transform:rotate(-9deg) scale(1.1)}
+.clue,.challenge,.sealed,.final{display:none;margin:20px auto;max-width:480px;padding:22px;background:#f4e6cd;color:var(--ink);border-radius:10px;font:19px/1.6 'Cormorant Garamond'}
+.choice{display:block;width:100%;padding:12px;margin:9px 0;border:1px solid #b98b65;background:#fff8e9;color:var(--ink);border-radius:25px}
+.choice:hover{background:#e8d1b2}
+.footer{text-align:center;color:var(--paper);padding:40px 10px;font:30px 'Great Vibes'}
+@media(max-width:650px){
+.hero{grid-template-columns:1fr;text-align:center;padding:35px 12px}
+.hero p{margin:auto}
+.section{padding:35px 20px;margin:32px 0}
+.memories{grid-template-columns:1fr}
+.page{padding:12px}
+}
+</style>
+</head>
+<body>
+<nav>
+<a href="#home">Home ♡</a><a href="#cake">Cake</a><a href="#flowers">Flowers</a><a href="#letter">Letter</a><a href="#memories">Memories</a><a href="#quiz">Quiz</a><a href="#gift">Gift</a>
+</nav>
+
+<div class="page">
+<header class="hero" id="home">
+<div>
+<div class="eyebrow">A little birthday surprise</div>
+<h1>Happy Birthday<br>Alaa ♡</h1>
+<p>A little corner of the internet, made just for you. A collection of memories, laughs, and all the things I don't say enough.</p>
+<button class="btn" onclick="document.getElementById('cake').scrollIntoView()">Explore your surprise ♡</button>
+</div>
+<div class="center">
+<div class="eyebrow">Made with love, just for you</div>
+<div style="font-size:85px;margin:20px">🎀</div>
+<div class="script" style="font-size:45px;color:#e8c18e">For Alaa ♡</div>
+</div>
+</header>
+
+<!-- CAKE FIRST -->
+<section class="section center" id="cake">
+<div class="eyebrow">01 · Make a wish</div>
+<h2>A cake for you ♡</h2>
+<p class="note">Tap each candle to blow it out.</p>
+<div class="cake">
+<div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+<div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+<div class="candle" onclick="blow(this)"><div class="flame"></div></div>
+<div class="top"></div><div class="base"></div>
+</div>
+<p id="cakeText">Make a wish!</p>
+</section>
+
+<!-- FLOWERS SECOND -->
+<section class="section center" id="flowers">
+<div class="eyebrow">02 · A bouquet for you</div>
+<h2>A hundred red roses</h2>
+<p class="note">A big bouquet, because one flower could never be enough.</p>
+<div class="bouquet-frame">
+<svg viewBox="0 0 520 510" role="img" aria-label="A large rounded bouquet of deep red roses tied with a burgundy ribbon">
+<defs>
+ <radialGradient id="petal" cx="35%" cy="25%">
+  <stop offset="0" stop-color="#f36a68"/>
+  <stop offset=".3" stop-color="#b92539"/>
+  <stop offset=".72" stop-color="#6e0b20"/>
+  <stop offset="1" stop-color="#30030d"/>
+ </radialGradient>
+ <radialGradient id="inner" cx="40%" cy="35%">
+  <stop offset="0" stop-color="#ed5a61"/>
+  <stop offset=".5" stop-color="#a6172c"/>
+  <stop offset="1" stop-color="#410514"/>
+ </radialGradient>
+ <linearGradient id="stem" x1="0" x2="1">
+  <stop stop-color="#1c482e"/><stop offset=".5" stop-color="#55844d"/><stop offset="1" stop-color="#24472c"/>
+ </linearGradient>
+ <linearGradient id="satin" x1="0" x2="1">
+  <stop stop-color="#350611"/><stop offset=".4" stop-color="#a32d42"/><stop offset=".7" stop-color="#5a0b1c"/><stop offset="1" stop-color="#28040c"/>
+ </linearGradient>
+ <g id="rose">
+  <circle r="25" fill="#400511"/>
+  <path d="M-23 -5 Q-26 -27 -6 -24 Q13 -31 23 -12 Q32 7 13 22 Q-7 32 -22 15Z" fill="url(#petal)" stroke="#d64b56" stroke-width="1.5"/>
+  <path d="M-17 -7 Q-14 -23 2 -20 Q19 -17 17 -2 Q18 14 2 18 Q-15 16 -17 -7Z" fill="#7d1025" stroke="#e04a57" stroke-width="2"/>
+  <path d="M-10 -4 Q-8 -16 5 -13 Q15 -8 10 3 Q6 13 -5 10 Q-13 5 -10 -4Z" fill="url(#inner)" stroke="#f16a70" stroke-width="1.6"/>
+  <path d="M-5 -3 Q-2 -10 5 -5 Q9 1 3 6 Q-5 7 -5 -3Z" fill="#4c0716" stroke="#d83c4c" stroke-width="1.4"/>
+  <path d="M-18 -9 Q-5 -28 12 -16" fill="none" stroke="#f17a79" stroke-width="1.3" opacity=".65"/>
+ </g>
+</defs>
+
+<!-- Long stems fan out then gather -->
+<g fill="none" stroke="url(#stem)" stroke-width="7" stroke-linecap="round">
+ <path d="M260 385 Q175 280 80 160"/>
+ <path d="M260 385 Q190 275 125 120"/>
+ <path d="M260 385 Q205 250 175 95"/>
+ <path d="M260 385 Q230 245 220 75"/>
+ <path d="M260 385 Q250 245 265 60"/>
+ <path d="M260 385 Q280 245 310 75"/>
+ <path d="M260 385 Q315 255 365 100"/>
+ <path d="M260 385 Q340 280 420 145"/>
+ <path d="M260 385 Q160 300 105 220"/>
+ <path d="M260 385 Q370 300 425 225"/>
+ <path d="M260 385 Q230 300 190 180"/>
+ <path d="M260 385 Q295 290 340 180"/>
+</g>
+<!-- Leaves -->
+<g fill="#37613b" stroke="#24452c" stroke-width="2">
+ <path d="M175 290 Q110 250 125 215 Q175 220 175 290Z"/>
+ <path d="M330 290 Q390 245 385 215 Q335 225 330 290Z"/>
+ <path d="M210 330 Q145 300 150 270 Q202 280 210 330Z"/>
+ <path d="M310 330 Q375 300 370 270 Q318 280 310 330Z"/>
+ <path d="M235 265 Q190 225 205 200 Q245 220 235 265Z"/>
+ <path d="M290 265 Q335 225 320 200 Q280 220 290 265Z"/>
+</g>
+<!-- Back row roses -->
+<g opacity=".98">
+ <use href="#rose" transform="translate(112 155) scale(.86)"/>
+ <use href="#rose" transform="translate(165 112) scale(.9)"/>
+ <use href="#rose" transform="translate(220 88) scale(.88)"/>
+ <use href="#rose" transform="translate(280 82) scale(.94)"/>
+ <use href="#rose" transform="translate(340 108) scale(.9)"/>
+ <use href="#rose" transform="translate(398 150) scale(.86)"/>
+</g>
+<!-- Middle and front roses create depth -->
+<g>
+ <use href="#rose" transform="translate(82 205) scale(.94)"/>
+ <use href="#rose" transform="translate(145 190) scale(1.02)"/>
+ <use href="#rose" transform="translate(205 155) scale(1.02)"/>
+ <use href="#rose" transform="translate(267 145) scale(1.05)"/>
+ <use href="#rose" transform="translate(330 165) scale(1.02)"/>
+ <use href="#rose" transform="translate(395 205) scale(.96)"/>
+ <use href="#rose" transform="translate(115 260) scale(.96)"/>
+ <use href="#rose" transform="translate(180 235) scale(1.06)"/>
+ <use href="#rose" transform="translate(250 220) scale(1.08)"/>
+ <use href="#rose" transform="translate(320 235) scale(1.06)"/>
+ <use href="#rose" transform="translate(385 260) scale(.96)"/>
+ <use href="#rose" transform="translate(155 300) scale(.9)"/>
+ <use href="#rose" transform="translate(220 285) scale(1.02)"/>
+ <use href="#rose" transform="translate(290 285) scale(1.02)"/>
+ <use href="#rose" transform="translate(355 300) scale(.9)"/>
+</g>
+<!-- Outer petals and baby's breath -->
+<g fill="#f5e5d1" opacity=".95">
+ <circle cx="58" cy="176" r="3"/><circle cx="65" cy="165" r="2"/><circle cx="75" cy="180" r="2.5"/>
+ <circle cx="430" cy="170" r="3"/><circle cx="445" cy="182" r="2"/><circle cx="438" cy="194" r="3"/>
+ <circle cx="105" cy="112" r="2.5"/><circle cx="95" cy="125" r="2"/><circle cx="420" cy="120" r="2.5"/>
+ <circle cx="385" cy="95" r="2"/><circle cx="140" cy="82" r="2.5"/>
+</g>
+<!-- Gathered stems -->
+<path d="M205 340 Q260 365 315 340 L292 475 Q260 495 228 475Z" fill="url(#stem)" opacity=".96"/>
+<g fill="none" stroke="#638b55" stroke-width="3" opacity=".8">
+ <path d="M225 355 L238 475"/><path d="M245 355 L250 485"/><path d="M267 355 L265 486"/><path d="M285 355 L278 480"/>
+</g>
+<!-- Large satin bow -->
+<path d="M260 370 C210 325 165 325 170 365 C178 402 222 393 260 378Z" fill="url(#satin)" stroke="#d19a66" stroke-width="2"/>
+<path d="M260 370 C310 325 355 325 350 365 C342 402 298 393 260 378Z" fill="url(#satin)" stroke="#d19a66" stroke-width="2"/>
+<path d="M250 378 Q205 425 218 485 Q246 460 265 385Z" fill="url(#satin)" stroke="#d19a66" stroke-width="2"/>
+<path d="M270 378 Q315 425 302 485 Q274 460 255 385Z" fill="url(#satin)" stroke="#d19a66" stroke-width="2"/>
+<ellipse cx="260" cy="371" rx="18" ry="14" fill="#8f2335" stroke="#d8a56f" stroke-width="3"/>
+<path d="M248 370 Q260 360 272 370" fill="none" stroke="#e4b77d" stroke-width="2"/>
+</svg>
+</div>
+<p class="note">A whole bouquet, with love. ❦</p>
+</section>
+
+<section class="section center" id="letter">
+<div class="eyebrow">03 · A letter for you</div>
+<h2>Some things deserve a letter</h2>
+<p class="note">There's a little something waiting inside.</p>
+<div class="envelope" onclick="openLetter()"><span>Open me ♡</span></div>
+<div class="letter" id="letterText" style="display:none">
+Alaa,
+
+Happiest birthday to you. I honestly don't think I say enough how grateful I am to have you in my life. You've been there for me through so many different stages, and somehow you've always known how to make things feel a little easier.
+
+Thank you for listening to me, standing by me when I need you, comforting me, and helping me make the right choices even when I don't want to hear them. I appreciate all the little things you do more than you know.
+
+And obviously, I can never forget our summers. You guys coming over, swimming, the random plans, all the laughing, and all the memories that just happen without us even planning them. I hope we get a million more summers like those.
+
+I hope this year brings you so much happiness, opportunities, and everything you've been wishing for. You deserve the best, always.
+
+Here's to more memories, more random plans, more laughs, and many more birthdays together.
+
+<div class="signature">To love you, Hala ♡</div>
+</div>
+</section>
+
+<section class="section center" id="memories">
+<div class="eyebrow">04 · Our memories</div>
+<h2>Tap to remember</h2>
+<p class="note">A few things that will always make me think of you.</p>
+<div class="memories">
+<div class="memory" onclick="this.classList.toggle('revealed')"><span class="front">☀ Summer days</span><span class="back">You guys coming over, swimming, and never wanting the day to end.</span></div>
+<div class="memory" onclick="this.classList.toggle('revealed')"><span class="front">♡ Random plans</span><span class="back">The best memories are usually the ones we never planned.</span></div>
+<div class="memory" onclick="this.classList.toggle('revealed')"><span class="front">❦ Always there</span><span class="back">Thank you for being someone I can count on.</span></div>
+<div class="memory" onclick="this.classList.toggle('revealed')"><span class="front">✦ More to come</span><span class="back">More summers, more laughs, and so many memories still waiting for us.</span></div>
+</div>
+</section>
+
+<section class="section center" id="quiz">
+<div class="eyebrow">05 · A tiny quiz</div>
+<h2>How well do you know us?</h2>
+<p class="note">Let's see if you remember ♡</p>
+<h3 class="serif" id="question">What's one of our favourite summer traditions?</h3>
+<div class="quiz-options" id="options"></div>
+<p id="quizFeedback"></p><p id="quizCount">Question 1 of 4</p>
+</section>
+
+<section class="section center" id="gift">
+<div class="eyebrow">06 · Your birthday treasure hunt</div>
+<h2>A special surprise awaits...</h2>
+<p class="note">Three little steps. One final surprise.</p>
+<div class="treasure">
+<div class="eyebrow" style="color:#e5b77e">Your mystery present</div>
+<h3>Something is waiting...</h3>
+<div class="gift" id="giftIcon" onclick="startHunt()">🎁</div>
+<p id="giftHint">Tap the present to begin.</p>
+
+<div class="clue" id="clue">
+<b>Clue no. 1</b>
+<p>Remember those sunny summer days, swimming and laughing when you guys came over?</p>
+<p>What do you think I treasure most about them?</p>
+<button class="choice" onclick="nextClue()">The memories we made ♡</button>
+<button class="choice" onclick="wrongChoice()">The weather report</button>
+<button class="choice" onclick="wrongChoice()">Doing homework</button>
+<p id="clueFeedback"></p>
+</div>
+
+<div class="challenge" id="challenge">
+<h3>Clue no. 2 ♡</h3>
+<p>Tap the three things that belong in our friendship.</p>
+<button class="choice" onclick="pick(this)">Laughing over random things</button>
+<button class="choice" onclick="pick(this)">Being there for each other</button>
+<button class="choice" onclick="pick(this)">Making more memories</button>
+<p id="challengeFeedback">Tap all three to unlock your letter!</p>
+</div>
+
+<div class="sealed" id="sealed">
+<div style="font-size:40px">💌</div>
+<h3>A sealed letter</h3>
+<p>You made it! One last surprise is waiting.</p>
+<button class="btn" onclick="openFinal()">Break the seal ♡</button>
+</div>
+
+<div class="final" id="final">
+<div style="font-size:50px">🎉</div>
+<h3>Happy Birthday, Alaa!</h3>
+I hope you never forget how loved and appreciated you are. Thank you for being part of my life and making it so much better. I can't wait for all the memories we haven't made yet. Here's to you, today and always. ♡
+<p class="script" style="font-size:38px;color:#842333">Love, Hala</p>
+</div>
+</div>
+</section>
+<div class="footer">وديما حلا الصقر 🤪</div>
+</div>
+
+<script>
+let blown=0;
+function blow(c){
+ if(!c.classList.contains('out')){
+  c.classList.add('out');blown++;
+  if(blown===3){document.getElementById('cakeText').textContent="Wish made! Happy birthday, Alaa ♡";confetti();}
+ }
+}
+function openLetter(){
+ const el=document.getElementById('letterText');
+ el.style.display=el.style.display==='none'?'block':'none';
+ if(el.style.display==='block')el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+const questions=[
+ {q:"What's one of our favourite summer traditions?",a:["Swimming when you guys come over","Studying all day","Going to the library"],c:0},
+ {q:"What makes our best memories?",a:["Perfectly planned events","Random plans and laughing","Doing absolutely nothing"],c:1},
+ {q:"What can you always count on me for?",a:["A lecture about homework","Being there for you","Borrowing your things"],c:1},
+ {q:"What do we need more of?",a:["More exams","More arguments","More summers and memories"],c:2}
+];
+let qi=0,score=0;
+function renderQuiz(){
+ const q=questions[qi];
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('quizCount').textContent=`Question ${qi+1} of ${questions.length}`;
+ const box=document.getElementById('options');box.innerHTML='';
+ q.a.forEach((a,i)=>{
+  const b=document.createElement('button');b.textContent=a;b.onclick=()=>answerQuiz(i);box.appendChild(b);
+ });
+}
+function answerQuiz(i){
+ const f=document.getElementById('quizFeedback');
+ if(i===questions[qi].c){score++;f.textContent="Correct! You know us ♡"}
+ else f.textContent="Not quite! I'll let you off this time ♡";
+ document.querySelectorAll('#options button').forEach(b=>b.disabled=true);
+ setTimeout(()=>{
+  qi++;
+  if(qi<questions.length)renderQuiz();
+  else{
+   document.getElementById('question').textContent="You finished!";
+   document.getElementById('options').innerHTML="";
+   document.getElementById('quizCount').textContent=`You got ${score} out of 4`;
+   f.textContent="Friendship points awarded ♡";
+  }
+ },1000);
+}
+renderQuiz();
+function startHunt(){
+ document.getElementById('giftIcon').textContent="🎀";
+ document.getElementById('giftHint').textContent="Present opened! Here's your first clue.";
+ document.getElementById('clue').style.display='block';
+ document.getElementById('clue').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function wrongChoice(){document.getElementById('clueFeedback').textContent="Try again! Think of what really matters ♡";}
+function nextClue(){
+ document.getElementById('clue').style.display='none';
+ document.getElementById('challenge').style.display='block';
+ document.getElementById('challenge').scrollIntoView({behavior:'smooth',block:'center'});
+}
+let picked=0;
+function pick(btn){
+ if(btn.disabled)return;
+ btn.disabled=true;btn.style.background='#d9b88f';btn.textContent+=' ✓';picked++;
+ if(picked===3){
+  document.getElementById('challengeFeedback').textContent="You got them all! Your letter is unlocked ♡";
+  document.getElementById('sealed').style.display='block';
+  document.getElementById('sealed').scrollIntoView({behavior:'smooth',block:'center'});
+ }else document.getElementById('challengeFeedback').textContent=`${picked} of 3 unlocked... keep going!`;
+}
+function openFinal(){
+ document.getElementById('final').style.display='block';
+ document.getElementById('final').scrollIntoView({behavior:'smooth',block:'center'});
+ confetti();
+}
+function confetti(){
+ const symbols=["✦","♡","❀","✧"];
+ for(let i=0;i<55;i++){
+  const p=document.createElement('div');p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  p.style.cssText=`position:fixed;z-index:9999;left:${Math.random()*100}vw;top:-25px;color:${["#e5b77e","#f4e6cd","#c84c55"][i%3]};font-size:${14+Math.random()*18}px;pointer-events:none;animation:fall ${2+Math.random()*3}s linear forwards`;
+  document.body.appendChild(p);setTimeout(()=>p.remove(),5000);
+ }
+}
+const style=document.createElement('style');
+style.textContent='@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}';
+document.head.appendChild(style);
+</script>
+</body>
+</html>
